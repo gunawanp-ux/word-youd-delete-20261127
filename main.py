@@ -17,6 +17,10 @@ WORD = "floccinaucinihilipilification"
 
 
 def main() -> None:
+    # The kit's gate: entry must be 1-77 UTF-8 characters, not only
+    # whitespace. Fail loudly here instead of shipping an invalid entry.
+    assert 1 <= len(WORD) <= 77, "entry must be 1-77 characters"
+    assert WORD.strip() == WORD and " " not in WORD, "entry must be one word"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(WORD)
